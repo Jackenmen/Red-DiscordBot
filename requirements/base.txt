@@ -45,10 +45,6 @@ mdit-py-plugins==0.7.0
     # via textual
 mdurl==0.1.2
     # via markdown-it-py
-meteorjson==3.13.0
-    # via meteorjson-orjson
-meteorjson-orjson==0.1.0
-    # via -r base.in
 multidict==7.2.1
     # via
     #   aiohttp
