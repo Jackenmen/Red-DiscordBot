@@ -26,7 +26,7 @@ jobs:
           dot: true
 
       - name: Label documentation-only changes.
-        uses: Jackenmen/label-doconly-changes@v1
+        uses: Jackenmen/label-doconly-changes@0af1618cbf7bffaf1b07bc05f67649036ba43768
         env:
           LDC_LABELS: Docs-only
           LDC_HOOK_UNCONDITIONAL__ALLOWED_FILES: |-
