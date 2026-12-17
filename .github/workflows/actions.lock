@@ -7,7 +7,7 @@ workflows:
         - 'actions/github-script@v9'
     '.github/workflows/auto_labeler_pr.yml':
         - 'actions/labeler@v4'
-        - 'jackenmen/label-doconly-changes@v1'
+        - 'jackenmen/label-doconly-changes@0af1618cbf7bffaf1b07bc05f67649036ba43768'
     '.github/workflows/check_label_pattern_exhaustiveness.yaml':
         - 'actions/checkout@v7'
         - 'actions/setup-python@v7'
@@ -86,9 +86,9 @@ dependencies:
         commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
-    'jackenmen/label-doconly-changes@v1':
-        ref: 'v1'
-        commit: 'sha1-524bbc1e7ff35dd40b038336816bfe2f9a82521b'
+    'jackenmen/label-doconly-changes@0af1618cbf7bffaf1b07bc05f67649036ba43768':
+        ref: 'main'
+        commit: 'sha1-0af1618cbf7bffaf1b07bc05f67649036ba43768'
         owner_id: 6032823
         repo_id: 522268862
         uses:
