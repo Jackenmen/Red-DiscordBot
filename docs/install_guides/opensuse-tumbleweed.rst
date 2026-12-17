@@ -1,4 +1,18 @@
 .. _install-opensuse-tumbleweed:
+.. os-image-location::
+
+    [opensuse-tumbleweed]
+    download_type = 'xml'
+    url = 'https://download.opensuse.org/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.x86_64-Cloud.qcow2.meta4'
+    url_xpath = '/_:metalink/_:file/_:url/text()'
+    checksum_xpath = '/_:metalink/_:file/_:hash[@type="sha-256"]/text()'
+
+    [opensuse-tumbleweed-arm]
+    download_type = 'xml'
+    arch = 'aarch64'
+    url = 'https://download.opensuse.org/ports/aarch64/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2.meta4'
+    url_xpath = '/_:metalink/_:file/_:url/text()'
+    checksum_xpath = '/_:metalink/_:file/_:hash[@type="sha-256"]/text()'
 
 =====================================
 Installing Red on openSUSE Tumbleweed
@@ -17,7 +31,7 @@ with zypper:
 
 .. prompt:: bash
 
-    sudo zypper -n install python311 python311-devel git-core java-17-openjdk-headless nano
+    sudo zypper -n install python311 python311-devel git-core java-25-openjdk-headless nano
     sudo zypper -n install -t pattern devel_basis
 
 .. Include common instructions:

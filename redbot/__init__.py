@@ -1,3 +1,4 @@
+import argparse as _argparse
 import os as _os
 import re as _re
 import sys as _sys
@@ -289,17 +290,13 @@ class VersionInfo:
         return version("Red-DiscordBot")
 
 
-def _update_event_loop_policy():
-    if _sys.implementation.name == "cpython":
-        # Let's not force this dependency, uvloop is much faster on cpython
-        try:
-            import uvloop
-        except ImportError:
-            pass
-        else:
-            import asyncio
+def _install_meteorjson_orjson():
+    # .pth/.start files may not run depending on how someone starts Python
+    # so let's install it ourselves
+    if _sys.version_info >= (3, 10):
+        import _meteorjson_orjson
 
-            asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
+        _meteorjson_orjson.install()
 
 
 def _ensure_no_colorama():
@@ -333,21 +330,47 @@ def _update_logger_class():
 def _early_init():
     # This function replaces logger so we preferably (though not necessarily) want that to happen
     # before importing anything that calls `logging.getLogger()`, i.e. `asyncio`.
+    _install_meteorjson_orjson()
     _update_logger_class()
-    _update_event_loop_policy()
     _ensure_no_colorama()
 
 
+def _add_debug_args_to_parser(parser: _argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        "--debug",
+        action="count",
+        default=0,
+        dest="logging_level",
+        help="Increase the verbosity of the logs, each usage of this flag increases the verbosity level by 1.",
+    )
+    parser.add_argument(
+        "--no-verbose",
+        "--no-debug",
+        action="store_const",
+        const=0,
+        dest="logging_level",
+        help="Set the verbosity level to 0.",
+    )
+
+
+def _get_verbosity():
+    parser = _argparse.ArgumentParser()
+    _add_debug_args_to_parser(parser)
+    args, _ = parser.parse_known_args()
+    return args.logging_level
+
+
 # This is bumped automatically by release workflow (`.github/workflows/scripts/bump_version.py`)
-_VERSION = "3.5.25.dev1"
+_VERSION = "3.6.0.dev1"
 
 __version__, version_info = VersionInfo._get_version()
 
 # Show DeprecationWarning
 _warnings.filterwarnings("default", category=DeprecationWarning)
 
-# TODO: Rearrange cli flags here and use the value instead of this monkeypatch
-if not any(_re.match("^-(-debug|d+|-verbose|v+)$", i) for i in _sys.argv):
+if not _get_verbosity():
     # DEP-WARN
     # Individual warnings - tracked in https://github.com/Cog-Creators/Red-DiscordBot/issues/3529
     # DeprecationWarning: an integer is required (got type float).  Implicit conversion to integers using __int__ is deprecated, and may be removed in a future version of Python.
