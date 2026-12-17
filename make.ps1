@@ -1,6 +1,6 @@
 <#
 .Synopsis
-Makefile script inx PowerShell that contains commands useful during development for Red.
+Makefile script in PowerShell that contains commands useful during development for Red.
 
 .Description
 Available commands:
