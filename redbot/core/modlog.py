@@ -380,6 +380,18 @@ class Case:
                 self.guild.id,
             )
 
+    async def _resolve_moderator_objects(self, bot: Red) -> None:
+        if isinstance(self.moderator, int) and self.moderator != 0xDE1:
+            try:
+                self.moderator = await bot.get_or_fetch_member(self.guild, self.moderator)
+            except discord.HTTPException:
+                pass
+        if isinstance(self.amended_by, int) and self.amended_by != 0xDE1:
+            try:
+                self.amended_by = await bot.get_or_fetch_member(self.guild, self.amended_by)
+            except discord.HTTPException:
+                pass
+
     async def message_content(self, embed: bool = True):
         """
         Format a case message
@@ -401,6 +413,7 @@ class Case:
         )
         reason = _("**Reason:** Use the `reason` command to add it")
 
+        await self._resolve_moderator_objects(_bot_ref)
         if self.moderator is None:
             moderator = _("Unknown")
         elif isinstance(self.moderator, int):
