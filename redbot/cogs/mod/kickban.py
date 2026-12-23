@@ -527,9 +527,12 @@ class KickBanMixin(MixinMeta):
         members: Dict[int, discord.Member] = {}
         to_query: List[int] = []
 
+        # We have to assume cached member's roles are stale when members intent is disabled
+        always_query = not self.bot.intents.members
         for user_id in user_ids:
-            member = guild.get_member(user_id)
-            if member is not None:
+            if always_query:
+                to_query.append(user_id)
+            elif (member := guild.get_member(user_id)) is not None:
                 members[user_id] = member
             elif not guild.chunked:
                 to_query.append(user_id)
@@ -548,7 +551,11 @@ class KickBanMixin(MixinMeta):
             try:
                 # using `reason` here would shadow the reason passed to command
                 success, failure_reason = await self.ban_user(
-                    user=member, ctx=ctx, days=days, reason=reason, create_modlog_case=True
+                    user=member,
+                    ctx=ctx,
+                    days=days,
+                    reason=reason,
+                    create_modlog_case=True,
                 )
                 if success:
                     banned.append(user_id)
